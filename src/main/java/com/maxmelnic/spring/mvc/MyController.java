@@ -3,6 +3,7 @@ package com.maxmelnic.spring.mvc;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.support.AbstractMultipartHttpServletRequest;
 
 import javax.servlet.http.HttpServletRequest;
@@ -24,12 +25,20 @@ public class MyController {
 //    public String showEmployeeDetails () {
 //        return "show-emp-details-view";
 //    }
+//@RequestMapping ("/showDetails")
+//public String showEmployeeDetails (HttpServletRequest servletRequest, Model model) {
+//        String empName = servletRequest.getParameter("employeeName");
+//        empName = "Mr " + empName;
+//        model.addAttribute("nameAttributes",empName);
+//        model.addAttribute("description"," - Java developer");
+//    return "show-emp-details-view";
+//}
 @RequestMapping ("/showDetails")
-public String showEmployeeDetails (HttpServletRequest servletRequest, Model model) {
-        String empName = servletRequest.getParameter("employeeName");
-        empName = "Mr " + empName;
-        model.addAttribute("nameAttributes",empName);
-        model.addAttribute("description"," - Java developer");
+public String showEmployeeDetails (@RequestParam("employeeName") String empName, Model model) {
+
+    empName = "Mr " + empName;
+    model.addAttribute("nameAttributes",empName);
+    model.addAttribute("description"," - Java developer!");
     return "show-emp-details-view";
 }
 }
