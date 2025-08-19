@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <body>
@@ -5,9 +6,13 @@
 <br>
 <br>
 <br>
-<%--Your name: ${param.employeeName}--%>
 
-Your name: ${nameAttributes} ${description}
+
+Your name: ${employee.name}
+<br>
+Your surname: ${employee.surname}
+<br>
+Your salary: ${employee.salary}
 
 
 
