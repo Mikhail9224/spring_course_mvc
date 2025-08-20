@@ -1,5 +1,6 @@
 package com.maxmelnic.spring.mvc;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -9,20 +10,26 @@ public class Employee {
     private int salary;
     private String department;
     private Map<String,String> departments;
-    private String carBrand;
-    private Map<String,String> carBrands;
-    private String [] languages;
+    private String carBrend;
+    private Map<String,String> carBrends;
+    private String [] langug;
+    private Map<String,String> languges;
 
     public Employee() {
         departments = new HashMap<>();
-        departments.put("IT", "Information Technology");
-        departments.put("HR","Human Recourses");
-        departments.put("Salary","Salary");
+        departments.put("Information Technology","IT");
+        departments.put("Human Resources","HR");
+        departments.put("Sales","Sales");
 
-        carBrands = new HashMap<>();
-        carBrands.put("BMW","BMW");
-        carBrands.put("Audi","Audi");
-        carBrands.put("MB","Mercedes Benz");
+        carBrends = new HashMap<>();
+        carBrends.put("BMW","BMW");
+        carBrends.put("Audi","Audi");
+        carBrends.put("MB","Mercedes Benz");
+
+        languges = new HashMap<>();
+        languges.put("English","EN");
+        languges.put("Douche","DC");
+        languges.put("Franc","FR");
 
     }
 
@@ -66,28 +73,36 @@ public class Employee {
         this.departments = departments;
     }
 
-    public String getCarBrand() {
-        return carBrand;
+    public String getCarBrend() {
+        return carBrend;
     }
 
-    public void setCarBrand(String carBrand) {
-        this.carBrand = carBrand;
+    public void setCarBrend(String carBrend) {
+        this.carBrend = carBrend;
     }
 
-    public Map<String, String> getCarBrands() {
-        return carBrands;
+    public Map<String, String> getCarBrends() {
+        return carBrends;
     }
 
-    public void setCarBrands(Map<String, String> carBrands) {
-        this.carBrands = carBrands;
+    public void setCarBrends(Map<String, String> carBrends) {
+        this.carBrends = carBrends;
     }
 
-    public String[] getLanguages() {
-        return languages;
+    public String[] getLangug() {
+        return langug;
     }
 
-    public void setLanguages(String[] languages) {
-        this.languages = languages;
+    public void setLangug(String[] langug) {
+        this.langug = langug;
+    }
+
+    public Map<String, String> getLanguges() {
+        return languges;
+    }
+
+    public void setLanguges(Map<String, String> languges) {
+        this.languges = languges;
     }
 
     @Override
@@ -98,6 +113,10 @@ public class Employee {
                 ", salary=" + salary +
                 ", department='" + department + '\'' +
                 ", departments=" + departments +
+                ", carBrend='" + carBrend + '\'' +
+                ", carBrends=" + carBrends +
+                ", langug=" + Arrays.toString(langug) +
+                ", languges=" + languges +
                 '}';
     }
 }
