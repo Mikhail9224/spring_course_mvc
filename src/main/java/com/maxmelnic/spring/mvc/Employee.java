@@ -1,17 +1,29 @@
 package com.maxmelnic.spring.mvc;
 
+import com.maxmelnic.spring.mvc.validation.CheckEmail;
+
+import javax.validation.constraints.*;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Employee {
+    @Size (min = 2, max = 20, message = "Name must be min 2 and max 20 symbols!")
     private String name;
+    @NotBlank (message = "Surname is require field!")
     private String surname;
+    @Min(value = 500, message = "Must be greater than 500.")
+    @Max(value = 2000, message = "Must be less than 2001.")
     private int salary;
     private String department;
     private Map<String,String> departments;
     private String carBrand;
     private Map<String,String> carBrands;
-    private String [] languages;
+    private String [] language;
+    private Map<String,String> languages;
+    @Pattern(regexp = "\\d{3}-\\d{2}-\\d{2}",message = "Please use pattern XXX-XX-XX")
+    private String phoneNumber;
+    @CheckEmail (value = "gmail.com", message = "Use gmail.com")
+    private String email;
 
     public Employee() {
         departments = new HashMap<>();
@@ -23,6 +35,11 @@ public class Employee {
         carBrands.put("BMW","BMW");
         carBrands.put("Audi","Audi");
         carBrands.put("MB","Mercedes Benz");
+
+        languages = new HashMap<>();
+        languages.put("EN", "English");
+        languages.put("DT", "Dutch");
+        languages.put("IT","Italian");
 
     }
 
@@ -82,12 +99,36 @@ public class Employee {
         this.carBrands = carBrands;
     }
 
-    public String[] getLanguages() {
+    public String[] getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String[] language) {
+        this.language = language;
+    }
+
+    public Map<String, String> getLanguages() {
         return languages;
     }
 
-    public void setLanguages(String[] languages) {
+    public void setLanguages(Map<String, String> languages) {
         this.languages = languages;
+    }
+
+    public @Pattern(regexp = "\\d{3}-\\d{2}-\\d{2}", message = "Please use pattern XXX-XX-XX") String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(@Pattern(regexp = "\\d{3}-\\d{2}-\\d{2}", message = "Please use pattern XXX-XX-XX") String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     @Override
@@ -100,4 +141,6 @@ public class Employee {
                 ", departments=" + departments +
                 '}';
     }
+
+
 }

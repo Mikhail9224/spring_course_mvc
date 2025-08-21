@@ -1,14 +1,9 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
-
 <body>
-
-<h2>I wash you luck in Spring MVC learning!!!</h2>
-<br>
-<br>
-<br>
-
-<a href="askDetails">Please write your details!</a>
+<h2>Employee details.</h2>
+<br><br>
+<a href="askDetails">Please follow the link!</a>
 </body>
-
 </html>
